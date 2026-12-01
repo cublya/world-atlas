@@ -1,6 +1,3 @@
-// Simplify the 10m countries to roughly the 50m file's point budget and count
-// which UN members and observer states still draw (docs/guides/choosing-a-resolution,
-// "Why not simplify 10m yourself?"). Needs topojson-simplify; see README.md.
 import { geoArea } from "d3-geo";
 import { feature } from "topojson-client";
 import { observerStateIds, unMemberIds } from "../coverage-ids.mjs";
