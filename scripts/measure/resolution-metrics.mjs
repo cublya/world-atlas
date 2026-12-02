@@ -1,5 +1,3 @@
-// Figures for docs/guides/choosing-a-resolution: the measured table and the
-// list of UN members missing from the 110m file.
 import { brotliCompressSync, constants, gzipSync } from "node:zlib";
 import { geoArea, geoNaturalEarth1, geoPath } from "d3-geo";
 import { feature } from "topojson-client";
