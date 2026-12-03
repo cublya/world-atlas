@@ -1,5 +1,4 @@
-// Point-in-country examples and Western Sahara areas used in
-// docs/guides/boundary-data-licensing. Needs polygon-clipping; see README.md.
+// Needs polygon-clipping; see README.md.
 import { geoArea, geoContains } from "d3-geo";
 import { feature } from "topojson-client";
 import { loadTopology, optional } from "./load.mjs";

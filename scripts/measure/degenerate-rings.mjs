@@ -1,6 +1,3 @@
-// Zero-area and reversed polygons per file, and whether a reversed ring makes
-// a feature cover the whole map (docs/guides/choosing-a-resolution, "Tiny
-// islands at 10m").
 import { geoArea, geoNaturalEarth1, geoPath } from "d3-geo";
 import { feature } from "topojson-client";
 import { loadTopology } from "./load.mjs";
