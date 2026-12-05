@@ -1,6 +1,6 @@
 # Alternatives and licences (checked 2026-10-18)
 
-Internal notes. Public comparison content quotes each publisher's own page.
+Public comparisons quote each publisher's own page.
 
 | Source | Packaging | Licence as published | URL |
 | --- | --- | --- | --- |
@@ -14,6 +14,5 @@ Internal notes. Public comparison content quotes each publisher's own page.
 | world-geojson 3.5.3 (npm) | GeoJSON per country | Not reviewed | npm |
 | @highcharts/map-collection 2.3.3 | Chart-vendor maps | Vendor terms; not reviewed | npm |
 
-Positioning that holds up against the data: reproducible build from pinned,
-checksummed Natural Earth archives; two documented boundary views; CI checks of
-10m coverage and boundary policy; public domain data.
+Positioning: pinned, checksummed builds; two boundary views; CI coverage and
+policy checks; public domain data.
