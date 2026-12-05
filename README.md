@@ -110,7 +110,7 @@ from countries); land files hold `land`.
 | <a name="land-50m.json"></a>[`land-50m.json`](https://cdn.jsdelivr.net/npm/@cublya/world-atlas@3.0.0/land-50m.json) | [Land, 50m](http://www.naturalearthdata.com/downloads/50m-physical-vectors/) |
 | <a name="land-10m.json"></a>[`land-10m.json`](https://cdn.jsdelivr.net/npm/@cublya/world-atlas@3.0.0/land-10m.json) | [Land, 10m](http://www.naturalearthdata.com/downloads/10m-physical-vectors/) |
 
-`countries-independent-{10m,50m,110m}.json` have the same structure.
+<a name="countries-independent"></a>`countries-independent-{10m,50m,110m}.json` have the same structure.
 
 <a name="countries"></a>
 
