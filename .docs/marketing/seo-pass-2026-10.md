@@ -5,10 +5,7 @@ Scope: developer discoverability for the data package and its static Pages site
 
 ## Completed
 
-- Guides `choosing-a-resolution` and `boundary-data-licensing`, linked and in
-  the sitemap.
-- JSON-LD licence now Natural Earth's terms (public domain, not CC0); README,
-  `package.json` metadata; `source.json` and `id` claims corrected.
+Two site guides, corrected licence JSON-LD, README and package metadata.
 
 ## Proposed GitHub settings
 
@@ -33,11 +30,6 @@ Scope: developer discoverability for the data package and its static Pages site
 4. **Original package naming:** confirm the landing "used by world-atlas 2.x"
    and archived-original links fall under the attribution exception.
 
-## Rename checklist ("World Atlas")
-
-`docs/index.html` (8), `docs/guides/*/index.html` (8 each), README logo alt,
-`docs/brand/logo-*.svg` (3), `docs/og-image.png`. CHANGELOG stays.
-
 ## Release checklist
 
 - Material page change: update `<lastmod>` in `docs/sitemap.xml` and the guide's
@@ -46,9 +38,8 @@ Scope: developer discoverability for the data package and its static Pages site
 
 ## Checks (2026-10-18)
 
-Guide figures recomputed ([method](../../.references/seo/sources.md)); cited URLs
-loaded; pages checked at 1280 and 390 px. Not run: `build`, `validate`, Rich
-Results Test.
+Figures recomputed ([method](../../.references/seo/sources.md)), URLs loaded.
+Not run: `build`, `validate`.
 
 ## Next steps
 

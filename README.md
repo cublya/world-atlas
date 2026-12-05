@@ -86,19 +86,13 @@ import world from "@cublya/world-atlas/countries-independent-10m.json" with { ty
 | `countries-50m.json` | 193 / 193 | 2 / 2 |
 | `countries-110m.json` | 165 / 193 | 1 / 2 |
 
-Use 10m or 50m for complete coverage; 110m omits microstates.
+110m omits microstates.
 
 ## Rebuilding
 
-```sh
-npm ci
-npm run build
-npm run validate
-```
-
-Sources and quantization are fixed in [`scripts/build.mjs`](scripts/build.mjs);
-downloads cache in `build/`. [`source.json`](source.json) records version,
-checksums and quantization. CI fails if generated output drifts.
+`npm ci`, then the commands above. Sources are pinned in
+[`scripts/build.mjs`](scripts/build.mjs), recorded in
+[`source.json`](source.json); CI fails if output drifts.
 
 ## File reference
 
