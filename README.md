@@ -12,19 +12,15 @@
 [![Data: public domain](https://img.shields.io/badge/data-public%20domain-green)](DATA_LICENSE.md)
 [![Code: ISC](https://img.shields.io/badge/code-ISC-blue)](LICENSE)
 
-World country and land boundaries as ready-to-draw TopoJSON, built from
-[Natural Earth](https://www.naturalearthdata.com/) vector data version
-**5.1.2** at three scales (10m, 50m and 110m). Choose between a UN-style
-boundary view and Natural Earth's independent map units. Every file is rebuilt
-from pinned, checksummed source archives, and CI checks the boundary policy and
-that the 10m files contain all 193 UN member states by ID. Some tiny 10m
-polygons collapse during quantization, so a few of those states do not draw;
-see [tiny islands at 10m](https://cublya.github.io/world-atlas/guides/choosing-a-resolution/#ten-m-islands).
+World country and land boundaries as TopoJSON, built from
+[Natural Earth](https://www.naturalearthdata.com/) at 10m, 50m and 110m, in a UN-style or independent boundary view. Builds use pinned, checksummed
+sources; CI checks boundary policy and that 10m files hold all 193 UN member
+states by ID. Some tiny 10m polygons collapse in quantization and
+[do not draw](https://cublya.github.io/world-atlas/guides/choosing-a-resolution/#ten-m-islands).
 
-This maintained fork of the archived
-[`topojson/world-atlas`](https://github.com/topojson/world-atlas) project keeps
-the original six artifact names and object structure, and adds the
-boundary-view variants.
+A maintained fork of the archived
+[`topojson/world-atlas`](https://github.com/topojson/world-atlas), keeping its
+six artifact names and object structure and adding boundary-view variants.
 
 Natural Earth data is [public
 domain](https://www.naturalearthdata.com/about/terms-of-use/): commercial use,
@@ -34,6 +30,17 @@ attribution. The build code remains ISC-licensed.
 **[Project site](https://cublya.github.io/world-atlas/)** ·
 **[Choosing a resolution](https://cublya.github.io/world-atlas/guides/choosing-a-resolution/)** ·
 **[Licensing boundary data](https://cublya.github.io/world-atlas/guides/boundary-data-licensing/)**
+
+## Quick start
+
+A data package: no dev server, no environment variables.
+
+| Item | Value |
+| --- | --- |
+| Rebuild | `npm run build` |
+| Validate | `npm run validate` |
+| Site deploy | push `docs/` to `master` |
+| Live URL | https://cublya.github.io/world-atlas/ |
 
 ## Install
 
@@ -47,50 +54,34 @@ import world from "@cublya/world-atlas/countries-10m.json" with { type: "json" }
 
 ## Boundary views
 
-The default `countries-*.json` files use a UN-style sovereign-state view:
+Default `countries-*.json` files use a UN-style view:
 
-- Crimea is assigned to Ukraine.
-- Kosovo is dissolved into Serbia.
-- Northern Cyprus and the Cyprus U.N. Buffer Zone are dissolved into Cyprus.
-- Somaliland is dissolved into Somalia.
-- Baikonur is dissolved into Kazakhstan.
-- Western Sahara remains a distinct territory (`EH` / `ESH` / `732`), not part
-  of Morocco.
+| Area | Default view |
+| --- | --- |
+| Crimea | Assigned to Ukraine |
+| Kosovo | Dissolved into Serbia |
+| Northern Cyprus, U.N. Buffer Zone | Dissolved into Cyprus |
+| Somaliland | Dissolved into Somalia |
+| Baikonur | Dissolved into Kazakhstan |
+| Western Sahara | `W. Sahara` (`EH`/`ESH`/`732`) |
 
-If you need Natural Earth's independent map-unit view, use the matching
-`countries-independent-*.json` file:
+The `W. Sahara` feature does not cover the whole territory: Natural Earth's de
+facto depiction puts much of it inside the Morocco feature.
+
+`countries-independent-*.json` keeps Natural Earth's map units (Kosovo, Northern
+Cyprus, Somaliland and others) separate:
 
 ```js
 import world from "@cublya/world-atlas/countries-independent-10m.json" with { type: "json" };
 ```
 
-That view keeps Kosovo, Northern Cyprus, Somaliland, Western Sahara, and other
-Natural Earth map units separate when they exist in the source data. Each country
-geometry includes `properties.boundaryView`, and default files mark merged
-features with `properties.policyMergedMapUnits`.
-
 ## Coverage
 
-The United Nations has 193 member states and two non-member observer states:
-the Holy See and the State of Palestine. Generated artifacts are checked
-against both groups.
-
-| File | UN members | Observer states |
-| --- | ---: | ---: |
-| `countries-10m.json` | 193 / 193 | 2 / 2 |
-| `countries-50m.json` | 193 / 193 | 2 / 2 |
-| `countries-110m.json` | 165 / 193 | 1 / 2 |
-
-Use 10m or 50m when complete country coverage matters. The 110m source omits
-microstates as part of Natural Earth's small-scale generalization. For file
-sizes, point counts and a rule of thumb by map width, see
+10m and 50m hold all UN member states and both observer states by ID; 110m omits
+microstates. `npm run validate` prints the counts; names and sizes are in
 [Choosing a resolution](https://cublya.github.io/world-atlas/guides/choosing-a-resolution/).
 
 ## Rebuilding
-
-The source release, URLs, quantization, and output names are fixed in the
-[build script](https://github.com/cublya/world-atlas/blob/master/scripts/build.mjs).
-Downloads are cached under the ignored `build/` directory.
 
 ```sh
 npm ci
@@ -98,10 +89,12 @@ npm run build
 npm run validate
 ```
 
-`source.json` records the Natural Earth version used by the committed artifacts.
-CI rebuilds everything and fails if generated output has drifted.
+Sources, quantization and output names are fixed in
+[`scripts/build.mjs`](scripts/build.mjs); downloads cache in the ignored
+`build/` directory. [`source.json`](source.json) records the Natural Earth
+version and checksums. CI fails if output drifts.
 
-### Usage
+## Usage examples
 
 In a browser, using [d3-geo](https://github.com/d3/d3-geo) and Canvas:<br>
 https://observablehq.com/@d3/world-map
@@ -112,53 +105,59 @@ https://observablehq.com/@d3/world-map-svg
 In Node, using [d3-geo](https://github.com/d3/d3-geo) and [node-canvas](https://github.com/Automattic/node-canvas):<br>
 https://bl.ocks.org/mbostock/885fffe88d72b2a25c090e0bbbef382f
 
-## File Reference
+## Project site
 
-<a href="#countries-110m.json" name="countries-110m.json">#</a> <b>countries-110m.json</b> · [Download](https://cdn.jsdelivr.net/npm/@cublya/world-atlas@3.0.0/countries-110m.json "Source")
+`pages.yml` deploys `docs/` on push to `master`; the pages are hand-written HTML
+with no build step, by decision.
 
-A [TopoJSON file](https://github.com/topojson/topojson-specification/blob/master/README.md#21-topology-objects) containing the geometry collections <i>countries</i> and <i>land</i>. The geometry is quantized, but not projected; it is in spherical coordinates, decimal degrees. This topology is derived from the Natural Earth's [Admin 0 country boundaries](http://www.naturalearthdata.com/downloads/110m-cultural-vectors/), 1:110m small scale. The land boundary is computed by [merging](https://github.com/topojson/topojson-client/blob/master/README.md#merge) countries, ensuring a consistent topology. This default file uses the UN-style boundary view.
+- No blog: guides on the site serve the real questions better.
+- After a material page change, update `<lastmod>` in `docs/sitemap.xml` and the
+  guide's JSON-LD `dateModified` by hand.
+- Dataset JSON-LD licence points at Natural Earth's terms (public domain, not
+  CC0), following
+  [dataset structured data](https://developers.google.com/search/docs/appearance/structured-data/dataset).
+- After a data release, rerun [`scripts/measure`](scripts/measure/README.md) and
+  update the guides.
+- `/world-atlas/robots.txt` is never read; submit the sitemap by hand.
 
-<a href="#countries-50m.json" name="countries-50m.json">#</a> <b>countries-50m.json</b> · [Download](https://cdn.jsdelivr.net/npm/@cublya/world-atlas@3.0.0/countries-50m.json "Source")
+## File reference
 
-A [TopoJSON file](https://github.com/topojson/topojson-specification/blob/master/README.md#21-topology-objects) containing the geometry collections <i>countries</i> and <i>land</i>. The geometry is quantized, but not projected; it is in spherical coordinates, decimal degrees. This topology is derived from the Natural Earth's [Admin 0 country boundaries](http://www.naturalearthdata.com/downloads/50m-cultural-vectors/), 1:50m medium scale. The land boundary is computed by [merging](https://github.com/topojson/topojson-client/blob/master/README.md#merge) countries, ensuring a consistent topology. This default file uses the UN-style boundary view.
+Unprojected, quantized [TopoJSON](https://github.com/topojson/topojson-specification)
+in decimal degrees. Country files hold `countries` and `land` (land is
+[merged](https://github.com/topojson/topojson-client/blob/master/README.md#merge)
+from countries); land files hold `land`.
 
-<a href="#countries-10m.json" name="countries-10m.json">#</a> <b>countries-10m.json</b> · [Download](https://cdn.jsdelivr.net/npm/@cublya/world-atlas@3.0.0/countries-10m.json "Source")
+| File (download) | Natural Earth source |
+| --- | --- |
+| <a name="countries-110m.json"></a>[`countries-110m.json`](https://cdn.jsdelivr.net/npm/@cublya/world-atlas@3/countries-110m.json) | [Admin 0, 110m](http://www.naturalearthdata.com/downloads/110m-cultural-vectors/) |
+| <a name="countries-50m.json"></a>[`countries-50m.json`](https://cdn.jsdelivr.net/npm/@cublya/world-atlas@3/countries-50m.json) | [Admin 0, 50m](http://www.naturalearthdata.com/downloads/50m-cultural-vectors/) |
+| <a name="countries-10m.json"></a>[`countries-10m.json`](https://cdn.jsdelivr.net/npm/@cublya/world-atlas@3/countries-10m.json) | [Admin 0, 10m](http://www.naturalearthdata.com/downloads/10m-cultural-vectors/) |
+| <a name="land-110m.json"></a>[`land-110m.json`](https://cdn.jsdelivr.net/npm/@cublya/world-atlas@3/land-110m.json) | [Land, 110m](http://www.naturalearthdata.com/downloads/110m-physical-vectors/) |
+| <a name="land-50m.json"></a>[`land-50m.json`](https://cdn.jsdelivr.net/npm/@cublya/world-atlas@3/land-50m.json) | [Land, 50m](http://www.naturalearthdata.com/downloads/50m-physical-vectors/) |
+| <a name="land-10m.json"></a>[`land-10m.json`](https://cdn.jsdelivr.net/npm/@cublya/world-atlas@3/land-10m.json) | [Land, 10m](http://www.naturalearthdata.com/downloads/10m-physical-vectors/) |
 
-A [TopoJSON file](https://github.com/topojson/topojson-specification/blob/master/README.md#21-topology-objects) containing the geometry collections <i>countries</i> and <i>land</i>. The geometry is quantized, but not projected; it is in spherical coordinates, decimal degrees. This topology is derived from the Natural Earth's [Admin 0 country boundaries](http://www.naturalearthdata.com/downloads/10m-cultural-vectors/), 1:10m large scale. The land boundary is computed by [merging](https://github.com/topojson/topojson-client/blob/master/README.md#merge) countries, ensuring a consistent topology. This default file uses the UN-style boundary view.
+<a name="countries-independent"></a>`countries-independent-{10m,50m,110m}.json` have the same structure.
 
-<a href="#countries-independent" name="countries-independent">#</a> <b>countries-independent-*.json</b>
+<a name="countries"></a>
 
-These files have the same object structure as `countries-*.json`, but use
-Natural Earth's independent map-unit view. Use them when you want Kosovo,
-Northern Cyprus, Somaliland, and similar source map units to render as separate
-features.
-
-<a href="#land-110m.json" name="land-110m.json">#</a> <b>land-110m.json</b> · [Download](https://cdn.jsdelivr.net/npm/@cublya/world-atlas@3.0.0/land-110m.json "Source")
-
-A [TopoJSON file](https://github.com/topojson/topojson-specification/blob/master/README.md#21-topology-objects) containing the geometry collection <i>land</i>. The geometry is quantized, but not projected; it is in spherical coordinates, decimal degrees. This topology is derived from the Natural Earth's [land boundaries](http://www.naturalearthdata.com/downloads/110m-physical-vectors/), 1:110m small scale.
-
-<a href="#land-50m.json" name="land-50m.json">#</a> <b>land-50m.json</b> · [Download](https://cdn.jsdelivr.net/npm/@cublya/world-atlas@3.0.0/land-50m.json "Source")
-
-A [TopoJSON file](https://github.com/topojson/topojson-specification/blob/master/README.md#21-topology-objects) containing the geometry collection <i>land</i>. The geometry is quantized, but not projected; it is in spherical coordinates, decimal degrees. This topology is derived from the Natural Earth's [land boundaries](http://www.naturalearthdata.com/downloads/50m-physical-vectors/), 1:50m medium scale.
-
-<a href="#land-10m.json" name="land-10m.json">#</a> <b>land-10m.json</b> · [Download](https://cdn.jsdelivr.net/npm/@cublya/world-atlas@3.0.0/land-10m.json "Source")
-
-A [TopoJSON file](https://github.com/topojson/topojson-specification/blob/master/README.md#21-topology-objects) containing the geometry collection <i>land</i>. The geometry is quantized, but not projected; it is in spherical coordinates, decimal degrees. This topology is derived from the Natural Earth's [land boundaries](http://www.naturalearthdata.com/downloads/10m-physical-vectors/), 1:10m large scale.
-
-<a href="#countries" name="countries">#</a> *world*.objects.<b>countries</b>
+### *world*.objects.countries
 
 <img src="https://raw.githubusercontent.com/cublya/world-atlas/master/img/countries.png" width="480" height="300">
 
-Each country has these stable fields:
+| Field | Value |
+| --- | --- |
+| `id` | [ISO 3166-1 numeric](https://en.wikipedia.org/wiki/ISO_3166-1_numeric) |
+| `properties.name` | e.g. `"Netherlands"` |
+| `properties.boundaryView` | `"un"` or `"independent"` |
 
-* *country*.id - the three-digit [ISO 3166-1 numeric country code](https://en.wikipedia.org/wiki/ISO_3166-1_numeric), such as `"528"`; absent on features without one, such as Bir Tawil in the 10m files
-* *country*.properties.name - the country name, such as `"Netherlands"`
-* *country*.properties.boundaryView - `"un"` or `"independent"`
+`id` is a string such as `"528"`; features without an ISO code (such as Bir
+Tawil at 10m) have none. Other
+properties may include `nameLong`, `adm0A3`, `isoA2`, `isoA3`, `isoN3`, `type`,
+`sovereignty`, `fclassIso`, `fclassTlc`, `note` and `policyMergedMapUnits`
+(marks merged features in default files).
 
-Additional descriptive properties may be present, including `nameLong`,
-`adm0A3`, `isoA2`, `isoA3`, `isoN3`, `type`, `sovereignty`, `fclassIso`,
-`fclassTlc`, `note`, and `policyMergedMapUnits`.
+<a name="land"></a>
 
-<a href="#land" name="land">#</a> *world*.objects.<b>land</b>
+### *world*.objects.land
 
 <img src="https://raw.githubusercontent.com/cublya/world-atlas/master/img/land.png" width="480" height="300">
