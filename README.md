@@ -129,12 +129,12 @@ from countries); land files hold `land`.
 
 | File (download) | Natural Earth source |
 | --- | --- |
-| <a name="countries-110m.json"></a>[`countries-110m.json`](https://cdn.jsdelivr.net/npm/@cublya/world-atlas@3/countries-110m.json) | [Admin 0, 110m](http://www.naturalearthdata.com/downloads/110m-cultural-vectors/) |
-| <a name="countries-50m.json"></a>[`countries-50m.json`](https://cdn.jsdelivr.net/npm/@cublya/world-atlas@3/countries-50m.json) | [Admin 0, 50m](http://www.naturalearthdata.com/downloads/50m-cultural-vectors/) |
-| <a name="countries-10m.json"></a>[`countries-10m.json`](https://cdn.jsdelivr.net/npm/@cublya/world-atlas@3/countries-10m.json) | [Admin 0, 10m](http://www.naturalearthdata.com/downloads/10m-cultural-vectors/) |
-| <a name="land-110m.json"></a>[`land-110m.json`](https://cdn.jsdelivr.net/npm/@cublya/world-atlas@3/land-110m.json) | [Land, 110m](http://www.naturalearthdata.com/downloads/110m-physical-vectors/) |
-| <a name="land-50m.json"></a>[`land-50m.json`](https://cdn.jsdelivr.net/npm/@cublya/world-atlas@3/land-50m.json) | [Land, 50m](http://www.naturalearthdata.com/downloads/50m-physical-vectors/) |
-| <a name="land-10m.json"></a>[`land-10m.json`](https://cdn.jsdelivr.net/npm/@cublya/world-atlas@3/land-10m.json) | [Land, 10m](http://www.naturalearthdata.com/downloads/10m-physical-vectors/) |
+| <a name="countries-110m.json"></a>[`countries-110m.json`](https://cdn.jsdelivr.net/npm/@cublya/world-atlas@3.0.0/countries-110m.json) | [Admin 0, 110m](http://www.naturalearthdata.com/downloads/110m-cultural-vectors/) |
+| <a name="countries-50m.json"></a>[`countries-50m.json`](https://cdn.jsdelivr.net/npm/@cublya/world-atlas@3.0.0/countries-50m.json) | [Admin 0, 50m](http://www.naturalearthdata.com/downloads/50m-cultural-vectors/) |
+| <a name="countries-10m.json"></a>[`countries-10m.json`](https://cdn.jsdelivr.net/npm/@cublya/world-atlas@3.0.0/countries-10m.json) | [Admin 0, 10m](http://www.naturalearthdata.com/downloads/10m-cultural-vectors/) |
+| <a name="land-110m.json"></a>[`land-110m.json`](https://cdn.jsdelivr.net/npm/@cublya/world-atlas@3.0.0/land-110m.json) | [Land, 110m](http://www.naturalearthdata.com/downloads/110m-physical-vectors/) |
+| <a name="land-50m.json"></a>[`land-50m.json`](https://cdn.jsdelivr.net/npm/@cublya/world-atlas@3.0.0/land-50m.json) | [Land, 50m](http://www.naturalearthdata.com/downloads/50m-physical-vectors/) |
+| <a name="land-10m.json"></a>[`land-10m.json`](https://cdn.jsdelivr.net/npm/@cublya/world-atlas@3.0.0/land-10m.json) | [Land, 10m](http://www.naturalearthdata.com/downloads/10m-physical-vectors/) |
 
 <a name="countries-independent"></a>`countries-independent-{10m,50m,110m}.json` have the same structure.
 
