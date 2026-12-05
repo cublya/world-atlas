@@ -6,7 +6,32 @@ guides on the site, no blog.
 
 ## Completed
 
-Two site guides, corrected licence JSON-LD, README and package metadata.
+- Guides (static HTML in the site's existing styles, linked from the landing
+  page, README and `llms.txt`, listed in the sitemap):
+  - `docs/guides/choosing-a-resolution/`: measured size, gzip and Brotli
+    size, features, arcs, points, GeoJSON size and SVG output per resolution;
+    picking by map width from Natural Earth's nominal scales; 110m coverage
+    gaps by name; why simplifying 10m to 50m's budget loses microstates;
+    loading strategies; degenerate rings in the 10m files with a repair
+    snippet.
+  - `docs/guides/boundary-data-licensing/`: `DATA_LICENSE.md` quoted
+    verbatim, Natural Earth terms quoted, data versus build-code licence,
+    optional credit text, what public domain does not settle (accuracy, with
+    measured point-in-country errors; boundary views; joined data), and a
+    sourced comparison with geoBoundaries, OpenStreetMap and GADM.
+- Landing page: JSON-LD `Dataset.license` changed from a CC0 URL to Natural
+  Earth's terms page (`DATA_LICENSE.md` and Natural Earth say "public domain",
+  not CC0); added `isAccessibleForFree` and `version`; version badge and
+  download links moved from 3.0.0-beta.1 to 3.0.0-beta.2; corrected the
+  `source.json` claim (it records version, checksums and quantization, not
+  source URLs); corrected the `id` claim (default 10m files also contain
+  features without an ISO code); guides section and nav; em dash removed from
+  OG alt text; meta description and hero describe compatibility instead of
+  naming the original package.
+- README: plain first paragraph, real badges (npm, CI, data and code
+  licences), exact CI claim, guide links, beta.2 download links, `id` caveat.
+- `package.json`: description, `homepage`, `bugs`, keywords.
+- Sitemap: guide URLs and `lastmod` dates; dropped `changefreq`/`priority`.
 
 ## Proposed GitHub settings
 
