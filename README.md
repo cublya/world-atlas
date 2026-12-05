@@ -86,13 +86,32 @@ import world from "@cublya/world-atlas/countries-independent-10m.json" with { ty
 | `countries-50m.json` | 193 / 193 | 2 / 2 |
 | `countries-110m.json` | 165 / 193 | 1 / 2 |
 
-110m omits microstates.
+110m omits microstates. File sizes, point counts and a rule of thumb by map
+width: [Choosing a resolution](https://cublya.github.io/world-atlas/guides/choosing-a-resolution/).
 
 ## Rebuilding
 
-`npm ci`, then the commands above. Sources are pinned in
-[`scripts/build.mjs`](scripts/build.mjs), recorded in
-[`source.json`](source.json); CI fails if output drifts.
+```sh
+npm ci
+npm run build
+npm run validate
+```
+
+The source release, URLs, quantization and output names are fixed in
+[`scripts/build.mjs`](scripts/build.mjs); downloads cache in the ignored
+`build/` directory. [`source.json`](source.json) records the Natural Earth
+version, checksums and quantization. CI fails if output drifts.
+
+## Usage examples
+
+In a browser, using [d3-geo](https://github.com/d3/d3-geo) and Canvas:<br>
+https://observablehq.com/@d3/world-map
+
+In a browser, using [d3-geo](https://github.com/d3/d3-geo) and SVG:<br>
+https://observablehq.com/@d3/world-map-svg
+
+In Node, using [d3-geo](https://github.com/d3/d3-geo) and [node-canvas](https://github.com/Automattic/node-canvas):<br>
+https://bl.ocks.org/mbostock/885fffe88d72b2a25c090e0bbbef382f
 
 ## File reference
 
@@ -120,11 +139,12 @@ from countries); land files hold `land`.
 
 | Field | Value |
 | --- | --- |
-| `id` | ISO 3166-1 numeric, e.g. `"528"` |
+| `id` | [ISO 3166-1 numeric](https://en.wikipedia.org/wiki/ISO_3166-1_numeric) |
 | `properties.name` | e.g. `"Netherlands"` |
 | `properties.boundaryView` | `"un"` or `"independent"` |
 
-Features without an ISO code (such as Bir Tawil at 10m) have no `id`. Other
+`id` is a string such as `"528"`; features without an ISO code (such as Bir
+Tawil at 10m) have none. Other
 properties may include `nameLong`, `adm0A3`, `isoA2`, `isoA3`, `isoN3`, `type`,
 `sovereignty`, `fclassIso`, `fclassTlc`, `note` and `policyMergedMapUnits`
 (marks merged features in default files).
