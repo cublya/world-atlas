@@ -13,8 +13,7 @@
 [![Code: ISC](https://img.shields.io/badge/code-ISC-blue)](LICENSE)
 
 World country and land boundaries as TopoJSON, built from
-[Natural Earth](https://www.naturalearthdata.com/) **5.1.2** at 10m, 50m and
-110m, in a UN-style or independent boundary view. Builds use pinned, checksummed
+[Natural Earth](https://www.naturalearthdata.com/) at 10m, 50m and 110m, in a UN-style or independent boundary view. Builds use pinned, checksummed
 sources; CI checks boundary policy and that 10m files hold all 193 UN member
 states by ID. Some tiny 10m polygons collapse in quantization and
 [do not draw](https://cublya.github.io/world-atlas/guides/choosing-a-resolution/#ten-m-islands).
@@ -78,16 +77,9 @@ import world from "@cublya/world-atlas/countries-independent-10m.json" with { ty
 
 ## Coverage
 
-193 UN members and two observer states (Holy See, State of Palestine), by ID:
-
-| File | UN members | Observer states |
-| --- | ---: | ---: |
-| `countries-10m.json` | 193 / 193 | 2 / 2 |
-| `countries-50m.json` | 193 / 193 | 2 / 2 |
-| `countries-110m.json` | 165 / 193 | 1 / 2 |
-
-110m omits microstates. File sizes, point counts and a rule of thumb by map
-width: [Choosing a resolution](https://cublya.github.io/world-atlas/guides/choosing-a-resolution/).
+10m and 50m hold all UN member states and both observer states by ID; 110m omits
+microstates. `npm run validate` prints the counts; names and sizes are in
+[Choosing a resolution](https://cublya.github.io/world-atlas/guides/choosing-a-resolution/).
 
 ## Rebuilding
 
@@ -97,10 +89,10 @@ npm run build
 npm run validate
 ```
 
-The source release, URLs, quantization and output names are fixed in
+Sources, quantization and output names are fixed in
 [`scripts/build.mjs`](scripts/build.mjs); downloads cache in the ignored
 `build/` directory. [`source.json`](source.json) records the Natural Earth
-version, checksums and quantization. CI fails if output drifts.
+version and checksums. CI fails if output drifts.
 
 ## Usage examples
 
@@ -113,6 +105,21 @@ https://observablehq.com/@d3/world-map-svg
 In Node, using [d3-geo](https://github.com/d3/d3-geo) and [node-canvas](https://github.com/Automattic/node-canvas):<br>
 https://bl.ocks.org/mbostock/885fffe88d72b2a25c090e0bbbef382f
 
+## Project site
+
+`pages.yml` deploys `docs/` on push to `master`; the pages are hand-written HTML
+with no build step, by decision.
+
+- No blog: guides on the site serve the real questions better.
+- After a material page change, update `<lastmod>` in `docs/sitemap.xml` and the
+  guide's JSON-LD `dateModified` by hand.
+- Dataset JSON-LD licence points at Natural Earth's terms (public domain, not
+  CC0), following
+  [dataset structured data](https://developers.google.com/search/docs/appearance/structured-data/dataset).
+- After a data release, rerun [`scripts/measure`](scripts/measure/README.md) and
+  update the guides.
+- `/world-atlas/robots.txt` is never read; submit the sitemap by hand.
+
 ## File reference
 
 Unprojected, quantized [TopoJSON](https://github.com/topojson/topojson-specification)
@@ -122,12 +129,12 @@ from countries); land files hold `land`.
 
 | File (download) | Natural Earth source |
 | --- | --- |
-| <a name="countries-110m.json"></a>[`countries-110m.json`](https://cdn.jsdelivr.net/npm/@cublya/world-atlas@3.0.0/countries-110m.json) | [Admin 0, 110m](http://www.naturalearthdata.com/downloads/110m-cultural-vectors/) |
-| <a name="countries-50m.json"></a>[`countries-50m.json`](https://cdn.jsdelivr.net/npm/@cublya/world-atlas@3.0.0/countries-50m.json) | [Admin 0, 50m](http://www.naturalearthdata.com/downloads/50m-cultural-vectors/) |
-| <a name="countries-10m.json"></a>[`countries-10m.json`](https://cdn.jsdelivr.net/npm/@cublya/world-atlas@3.0.0/countries-10m.json) | [Admin 0, 10m](http://www.naturalearthdata.com/downloads/10m-cultural-vectors/) |
-| <a name="land-110m.json"></a>[`land-110m.json`](https://cdn.jsdelivr.net/npm/@cublya/world-atlas@3.0.0/land-110m.json) | [Land, 110m](http://www.naturalearthdata.com/downloads/110m-physical-vectors/) |
-| <a name="land-50m.json"></a>[`land-50m.json`](https://cdn.jsdelivr.net/npm/@cublya/world-atlas@3.0.0/land-50m.json) | [Land, 50m](http://www.naturalearthdata.com/downloads/50m-physical-vectors/) |
-| <a name="land-10m.json"></a>[`land-10m.json`](https://cdn.jsdelivr.net/npm/@cublya/world-atlas@3.0.0/land-10m.json) | [Land, 10m](http://www.naturalearthdata.com/downloads/10m-physical-vectors/) |
+| <a name="countries-110m.json"></a>[`countries-110m.json`](https://cdn.jsdelivr.net/npm/@cublya/world-atlas@3/countries-110m.json) | [Admin 0, 110m](http://www.naturalearthdata.com/downloads/110m-cultural-vectors/) |
+| <a name="countries-50m.json"></a>[`countries-50m.json`](https://cdn.jsdelivr.net/npm/@cublya/world-atlas@3/countries-50m.json) | [Admin 0, 50m](http://www.naturalearthdata.com/downloads/50m-cultural-vectors/) |
+| <a name="countries-10m.json"></a>[`countries-10m.json`](https://cdn.jsdelivr.net/npm/@cublya/world-atlas@3/countries-10m.json) | [Admin 0, 10m](http://www.naturalearthdata.com/downloads/10m-cultural-vectors/) |
+| <a name="land-110m.json"></a>[`land-110m.json`](https://cdn.jsdelivr.net/npm/@cublya/world-atlas@3/land-110m.json) | [Land, 110m](http://www.naturalearthdata.com/downloads/110m-physical-vectors/) |
+| <a name="land-50m.json"></a>[`land-50m.json`](https://cdn.jsdelivr.net/npm/@cublya/world-atlas@3/land-50m.json) | [Land, 50m](http://www.naturalearthdata.com/downloads/50m-physical-vectors/) |
+| <a name="land-10m.json"></a>[`land-10m.json`](https://cdn.jsdelivr.net/npm/@cublya/world-atlas@3/land-10m.json) | [Land, 10m](http://www.naturalearthdata.com/downloads/10m-physical-vectors/) |
 
 <a name="countries-independent"></a>`countries-independent-{10m,50m,110m}.json` have the same structure.
 

@@ -1,7 +1,7 @@
-# Keyword and intent notes (2026-10-18)
+# Keyword and intent notes
 
-Volumes: `No data` (no tool). Clusters come from alternatives' metadata and
-issue titles at https://github.com/topojson/world-atlas/issues.
+Search volumes: `No data`; queries are hypotheses. Upstream issue titles:
+https://github.com/topojson/world-atlas/issues.
 
 | Cluster | Example queries (hypothesised) | Intent | Page |
 | --- | --- | --- | --- |
